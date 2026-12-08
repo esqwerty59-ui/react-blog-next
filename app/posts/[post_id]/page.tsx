@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 function PostDetail() {
-  const { post_id } = useParams();
+  const { post_id: postId } = useParams();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [post, setPost] = useState<Post | null>(null);
   const [isError, setIsError] = useState<boolean>(false);
@@ -16,7 +16,7 @@ function PostDetail() {
     const getPost = async () => {
       try {
         const response = await fetch(
-          `https://1hmfpsvto6.execute-api.ap-northeast-1.amazonaws.com/dev/posts/${post_id}`,
+          `https://1hmfpsvto6.execute-api.ap-northeast-1.amazonaws.com/dev/posts/${postId}`,
         );
 
         if (response.status === 404) {
@@ -37,7 +37,7 @@ function PostDetail() {
     };
 
     getPost();
-  }, [post_id]);
+  }, [postId]);
 
   if (isLoading) {
     return <div>読み込み中</div>;
